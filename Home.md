@@ -49,10 +49,74 @@ The 'TD2' utility is run on a fasta file containing the target transcript sequen
 
 > Include --complete_orfs_only if you want to exclude partials, but note that the chosen start codon may not be correct given that in the case of a 5' partial, the ORF extends further upstream.  Also, 3' partials and full read-thru (no start and no stop) transcript sequences will be excluded.
 
+#### Step 2: (optional)
+
+Optionally, identify ORFs with homology to known proteins via MMSeqs2, blastp or pfam searches.
+
+See **Including homology searches as ORF retention criteria** section below.
+
+
+#### Step 3: predict the likely coding regions
+
+    TransDecoder.Predict -t target_transcripts.fasta [ homology options ]
+
+The final set of candidate coding regions can be found as files '*.transdecoder.*' where extensions include .pep, .cds, .gff3, and .bed
+
+### Starting from a genome-based transcript structure GTF file (e.g. cufflinks or stringtie) 
+
+We recommend GffRead (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7222033/) to convert .gtf or .gff files to .fasta.
+
+After installing GffRead, construct the transcript fasta file using the genome and the transcripts.gtf file like so:
+
+    gffread transcripts.gtf -g genome.fasta -w transcripts.fasta
+
+Now, run the process described above to generate your best candidate ORF predictions:
+
+    TD2.LongOrfs -t transcripts.fasta
+    (optionally, identify peptides with homology to known proteins)
+    TD2.Predict -t transcripts.fasta [ homology options ]
+
+## Output files explained
+A working directory (ex. transcripts.transdecoder_dir/) is created to run and store intermediate parts of the pipeline, and contains:
+
+    longest_orfs.pep   : all ORFs meeting the minimum length criteria, regardless of coding potential.
+    longest_orfs.gff3  : positions of all ORFs as found in the target transcripts
+    longest_orfs.cds   : the nucleotide coding sequence for all detected ORFs
+    
+    
+    longest_orfs.cds.scores               : the PSAURON scores for each ORF across each of the 6 reading frames
+    longest_orfs.cds.scores.selected      : the accessions of the ORFs that were selected based on the scoring criteria (described at top)
+    longest_orfs.cds.best_candidates.gff3 : the positions of the selected ORFs in transcripts
+
+
+Then, the final outputs are reported in your current working directory:
+
+    transcripts.fasta.transdecoder.pep : peptide sequences for the final candidate ORFs; all shorter candidates within longer ORFs were removed.
+    transcripts.fasta.transdecoder.cds  : nucleotide sequences for coding regions of the final candidate ORFs
+    transcripts.fasta.transdecoder.gff3 : positions within the target transcripts of the final selected ORFs
+    transcripts.fasta.transdecoder.bed  : bed-formatted file describing ORF positions, best for viewing using GenomeView or IGV.
+
+
+<a name='incl_homology'></a>
+## Including homology searches as ORF retention criteria 
+
+To further maximize sensitivity for capturing ORFs that may have functional significance, regardless of coding likelihood score as mentioned above, you can scan all ORFs for homology to known proteins and retain all such ORFs.  This can be done in multiple ways: a BLAST search against a database of known proteins, searching PFAM to identify common protein domains, or an MMSeqs2 search against either sequence or profile databases.
+
+After running TD2.LongOrfs, you'll find a multi-fasta protein file called '${transcripts_file}.transdecoder_dir/longest_orfs.pep'. Search these candidate peptides for homology using approaches below.
+
+>We suggest using MMseqs2 (https://github.com/soedinglab/MMseqs2) for increased speed and sensitivity in protein search.
+
+In the context of TD2, this is done as follows:
 
 
 
-Including homology searches as ORF retention criteria
+
+
+
+
+
+
+
 We suggest using MMseqs2 for increased speed and sensitivity in protein search.
 An example command would be like so: 
 
