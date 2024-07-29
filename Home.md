@@ -12,13 +12,25 @@ TD2 can be applied to an entire transcriptome for a single organism involving th
 TD2 identifies likely coding sequences based on the following criteria:
 
 * a minimum length open reading frame (ORF) is found in a transcript sequence
-* a likelihood score computed by PSAURON (https://www.biorxiv.org/content/10.1101/2024.05.15.594385v1) is  > 0.25 
+
+* a likelihood score computed by PSAURON (https://www.biorxiv.org/content/10.1101/2024.05.15.594385v1) is  > 0.25
+
 * the above coding score is greatest when the ORF is scored in the 1st reading frame as compared to scores in the other 2 forward reading frames and the 3 reverse frames.
-TODO ask brian if there is a reason to not use reverse frames here as well. should reduce false positives of short orfs within real orfs.
-- if a candidate ORF is found fully encapsulated by the coordinates of another candidate ORF, the longer one is reported. However, a single transcript can report multiple ORFs (allowing for operons, chimeras, etc).
+
+* if a candidate ORF is found fully encapsulated by the coordinates of another candidate ORF, the longer one is reported. However, a single transcript can report multiple ORFs (allowing for operons, chimeras, etc).
+
+* TODO start codon refinement?
+
 
 ## Obtaining TD2
 
+TD2 is available via pip. We intend to release TD2 on more platforms depending on user need.
+
+    pip install TD2
+
+It may help to install PSAURON in a virtual enviromment :slightly_smiling_face
+    python3 -m venv /path/to/new/virtual/environment
+    source /path/to/new/virtual/environment/bin/activate
     pip install TD2
 
 
