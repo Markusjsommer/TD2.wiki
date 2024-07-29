@@ -6,7 +6,7 @@ TD2 identifies candidate coding regions within transcript sequences, such as tho
 
 TD2 can be applied to an entire transcriptome for a single organism involving thousands of transcript sequences as input. Unlike the original TransDecoder, TD2 can also be run on small sets or even individual transcripts.
 
->Because it uses a pre-trained protein model, TD2 produces stable predictions regardless of input transcript origin. 
+>Because it uses a pre-trained protein model, TD2 produces stable predictions regardless of input transcript number or origin. 
 
 TD2 identifies likely coding sequences based on the following criteria:
 
