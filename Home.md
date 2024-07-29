@@ -142,6 +142,15 @@ MMseqs2 can be used to search against a wide variety of databases:
 
 Additionally, MMseqs2 can be run with on multiple servers using MPI. Detailed notes for MMseqs2 usage can be found here: https://github.com/soedinglab/mmseqs2/wiki
 
+
+### Integrating homology search results into coding region selection
+
+The outputs generated above can be leveraged by TD2to ensure that those peptides with blast hits or domain hits are retained in the set of reported likely coding regions. Run TD2.Predict like so:
+
+    TD2.Predict -t target_transcripts.fasta --retain_mmseqs_hits alnRes.m8
+
+The final coding region predictions will now include both those regions that have sequence characteristics consistent with coding regions in addition to those that have demonstrated homology to sequence or profile databases.
+
 ## Referencing TD2
 
-TODO
+    TODO
