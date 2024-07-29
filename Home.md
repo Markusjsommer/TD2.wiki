@@ -104,24 +104,12 @@ To further maximize sensitivity for capturing ORFs that may have functional sign
 
 After running TD2.LongOrfs, you'll find a multi-fasta protein file called '${transcripts_file}.transdecoder_dir/longest_orfs.pep'. Search these candidate peptides for homology using approaches below.
 
->We suggest using MMseqs2 (https://github.com/soedinglab/MMseqs2) for increased speed and sensitivity in protein search.
+>We suggest using MMseqs2 (https://github.com/soedinglab/MMseqs2) for increased speed and sensitivity. TD2 still accepts input from blastp and pfam searches.
 
-In the context of TD2, this is done as follows:
-
-
-
-
-
-
-
-
-
-
-We suggest using MMseqs2 for increased speed and sensitivity in protein search.
 An example command would be like so: 
 
-mmseqs databases UniProtKB/Swiss-Prot swissprot tmp
-mmseqs easy-search transdecoder_dir/longest_orfs.pep swissprot alnRes.m8 tmp -s 7.0
+    mmseqs databases UniProtKB/Swiss-Prot swissprot tmp
+    mmseqs easy-search transdecoder_dir/longest_orfs.pep swissprot alnRes.m8 tmp -s 7.0
 
 The sensitivity of this search can be adjusted with -s. We suggest a setting of -s 7.0 for a very sensitive search.
 
@@ -152,3 +140,7 @@ Usage: mmseqs databases <name> <o:sequenceDB> <tmpDir> [options]
 - Kalamari            	Nucleotide	     yes	https://github.com/lskatz/Kalamari
 
 Additionally, MMseqs2 can be run with on multiple servers using MPI. Detailed notes for MMseqs2 usage can be found here: https://github.com/soedinglab/mmseqs2/wiki
+
+## Referencing TD2
+
+TODO
