@@ -114,7 +114,8 @@ An example command would be like so:
 The sensitivity of this search can be adjusted with -s. We suggest a setting of -s 7.0 for a very sensitive search.
 
 MMseqs2 can be used to search against a wide variety of databases:
-Usage: mmseqs databases <name> <o:sequenceDB> <tmpDir> [options]
+
+    mmseqs databases <name> <o:sequenceDB> <tmpDir> [options]
 
   Name                	Type      	Taxonomy	Url
 - UniRef100           	Aminoacid 	     yes	https://www.uniprot.org/help/uniref
