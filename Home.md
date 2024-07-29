@@ -29,6 +29,7 @@ TD2 is available via pip. We intend to release TD2 on more platforms depending o
     pip install TD2
 
 It may help to install PSAURON in a virtual enviromment :slightly_smiling_face
+
     python3 -m venv /path/to/new/virtual/environment
     source /path/to/new/virtual/environment/bin/activate
     pip install TD2
