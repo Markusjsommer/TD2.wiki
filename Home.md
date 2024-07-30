@@ -109,7 +109,7 @@ After running TD2.LongOrfs, you'll find a multi-fasta protein file called '${tra
 An example command would be like so: 
 
     mmseqs databases UniProtKB/Swiss-Prot swissprot tmp
-    mmseqs easy-search TD2_dir/longest_orfs.pep swissprot alnRes.m8 tmp -s 7.0
+    mmseqs easy-search transcripts.TD2_dir/longest_orfs.pep swissprot alnRes.m8 tmp -s 7.0
 
 The sensitivity of this search can be adjusted with -s. We suggest a setting of -s 7.0 for a very sensitive search.
 
