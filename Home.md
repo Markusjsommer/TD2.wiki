@@ -143,8 +143,7 @@ Usage: mmseqs databases <name> <o:sequenceDB> <tmpDir> [options]
 - Kalamari            	Nucleotide	     yes	https://github.com/lskatz/Kalamari
 ```
 
-
-Additionally, MMseqs2 can be run with on multiple servers using MPI. Detailed notes for MMseqs2 usage can be found here: https://github.com/soedinglab/mmseqs2/wiki
+Detailed notes for MMseqs2 usage can be found here: https://github.com/soedinglab/mmseqs2/wiki
 
 
 ### Integrating homology search results into coding region selection
