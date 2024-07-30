@@ -77,7 +77,7 @@ Now, run the process described above to generate your best candidate ORF predict
     TD2.Predict -t transcripts.fasta [ homology options ]
 
 ## Output files explained
-A working directory (ex. transcripts.TD2_dir/) is created to run and store intermediate parts of the pipeline, and contains:
+A working directory (e.g. transcripts.TD2_dir/) is created to run and store intermediate parts of the pipeline, and contains:
 
     longest_orfs.pep   : all ORFs meeting the minimum length criteria, regardless of coding potential.
     longest_orfs.gff3  : positions of all ORFs as found in the target transcripts
