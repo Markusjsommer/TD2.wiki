@@ -153,6 +153,7 @@ The outputs generated above can be leveraged by TD2to ensure that those peptides
     TD2.Predict -t target_transcripts.fasta --retain_mmseqs_hits alnRes.m8
 
 If you have multiple MMSeqs2 search results, the alnRes.m8 files can simply be concatenated together into a single file and run like so:
+
     cat file1.m8 file2.m8  > combined_alnRes.m8
     TD2.Predict -t target_transcripts.fasta --retain_mmseqs_hits combined_alnRes.m8
 
