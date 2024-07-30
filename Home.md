@@ -115,7 +115,9 @@ The sensitivity of this search can be adjusted with -s. We suggest a setting of 
 
 MMseqs2 can be used to search against a wide variety of databases:
 
-    mmseqs databases <name> <o:sequenceDB> <tmpDir> [options]
+```
+# mmseqs databases
+Usage: mmseqs databases <name> <o:sequenceDB> <tmpDir> [options]
 
   Name                	Type      	Taxonomy	Url
 - UniRef100           	Aminoacid 	     yes	https://www.uniprot.org/help/uniref
@@ -139,6 +141,8 @@ MMseqs2 can be used to search against a wide variety of databases:
 - SILVA                 Nucleotide           yes        https://www.arb-silva.de
 - Resfinder           	Nucleotide	       -	https://cge.cbs.dtu.dk/services/ResFinder
 - Kalamari            	Nucleotide	     yes	https://github.com/lskatz/Kalamari
+```
+
 
 Additionally, MMseqs2 can be run with on multiple servers using MPI. Detailed notes for MMseqs2 usage can be found here: https://github.com/soedinglab/mmseqs2/wiki
 
