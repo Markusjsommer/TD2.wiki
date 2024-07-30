@@ -81,12 +81,8 @@ A working directory (ex. transcripts.TD2_dir/) is created to run and store inter
 
     longest_orfs.pep   : all ORFs meeting the minimum length criteria, regardless of coding potential.
     longest_orfs.gff3  : positions of all ORFs as found in the target transcripts
-    longest_orfs.cds   : the nucleotide coding sequence for all detected ORFs
-    
-    
-    longest_orfs.cds.scores               : the PSAURON scores for each ORF across each of the 6 reading frames
-    longest_orfs.cds.scores.selected      : the accessions of the ORFs that were selected based on the scoring criteria (described at top)
-    longest_orfs.cds.best_candidates.gff3 : the positions of the selected ORFs in transcripts
+    longest_orfs.cds   : the nucleotide coding sequence for all detected ORFs    
+    psauron_score.csv  : the PSAURON scores for each ORF across each of the 6 reading frames
 
 
 Then, the final outputs are reported in your current working directory:
