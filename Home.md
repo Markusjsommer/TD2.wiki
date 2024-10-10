@@ -51,7 +51,7 @@ The 'TD2' utility is run on a fasta file containing the target transcript sequen
 
 #### Step 2: (optional)
 
-Optionally, identify ORFs with homology to known proteins via MMSeqs2, blastp or pfam searches.
+Optionally, identify ORFs with homology to known proteins via MMSeqs2, blastp or HMMER3 searches.
 
 See **Including homology searches as ORF retention criteria** section below.
 
