@@ -14,11 +14,7 @@ TD2 identifies likely coding sequences based on the following criteria:
 
 * a likelihood score computed by PSAURON (https://www.biorxiv.org/content/10.1101/2024.05.15.594385v1) is  > 0.25
 
-* the above coding score is greatest when the ORF is scored in the 1st reading frame as compared to scores in the other 2 forward reading frames and the 3 reverse frames.
-
 * if a candidate ORF is found fully encapsulated by the coordinates of another candidate ORF, the longer one is reported. However, a single transcript can report multiple ORFs (allowing for operons, chimeras, etc).
-
-* TODO start codon refinement?
 
 
 ## Obtaining TD2
