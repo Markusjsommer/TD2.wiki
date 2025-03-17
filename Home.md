@@ -13,7 +13,7 @@ TD2 identifies likely coding sequences based on the following criteria:
 * a minimum length open reading frame (ORF) is found in a transcript sequence
 
 * a likelihood score computed by PSAURON (https://academic.oup.com/nargab/article/7/1/lqae189/7944703) is above a specified threshold
-or
+
 * the length of an ORF is longer than would be expected based on an extreme value analysis of ORF lengths, given a specified false discovery rate
 
 
