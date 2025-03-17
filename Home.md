@@ -6,15 +6,15 @@ TD2 identifies candidate coding regions within transcript sequences, such as tho
 
 TD2 can be applied to an entire transcriptome for a single organism involving thousands of transcript sequences as input.
 
->Unlike the original TransDecoder, TD2 can also be run on small sets or even individual transcripts. Because it uses a pre-trained protein model, TD2 produces stable predictions regardless of transcript origin. 
+>Unlike the original TransDecoder, TD2 can also be run on small sets or even individual transcripts. Because it uses a pre-trained protein model, TD2 produces stable predictions regardless of transcript origin, even in transcripts from mixtures of organisms. 
 
 TD2 identifies likely coding sequences based on the following criteria:
 
 * a minimum length open reading frame (ORF) is found in a transcript sequence
 
-* a likelihood score computed by PSAURON (https://www.biorxiv.org/content/10.1101/2024.05.15.594385v1) is  > 0.25
-
-* if a candidate ORF is found fully encapsulated by the coordinates of another candidate ORF, the longer one is reported. However, a single transcript can report multiple ORFs (allowing for operons, chimeras, etc).
+* a likelihood score computed by PSAURON (https://academic.oup.com/nargab/article/7/1/lqae189/7944703) is above a specified threshold
+or
+* the length of an ORF is longer than would be expected based on an extreme value analysis of ORF lengths, given a specified false discovery rate
 
 
 ## Obtaining TD2
@@ -37,9 +37,9 @@ The 'TD2' utility is run on a fasta file containing the target transcript sequen
 
 #### Step 1: extract the long open reading frames
     
-    TD2.LongOrfs -t target_transcripts.fasta
+    TD2.LongOrfs -t target_transcripts.fasta [ options ]
 
->By default, TD2.LongOrfs will identify ORFs that are at least 100 amino acids long. You can lower this via the '-m' parameter, but know that the rate of false positive ORF predictions increases drastically with shorter minimum length criteria.
+>By default, TD2.LongOrfs will identify ORFs that are at least 90 amino acids long. You can modify this via the '-m' parameter, but know that the rate of false positive ORF predictions increases drastically with shorter minimum length requirements.
 
 > If the transcripts are oriented according to the sense strand, then include the -S flag to examine only the top strand.  Full usage info is below.
 
@@ -54,7 +54,7 @@ See **Including homology searches as ORF retention criteria** section below.
 
 #### Step 3: predict the likely coding regions
 
-    TD2.Predict -t target_transcripts.fasta [ homology options ]
+    TD2.Predict -t target_transcripts.fasta [ options ]
 
 The final set of candidate coding regions can be found as files '*.TD2.*' where extensions include .pep, .cds, .gff3, and .bed
 
@@ -68,9 +68,9 @@ After installing GffRead, construct the transcript fasta file using the genome a
 
 Now, run the process described above to generate your best candidate ORF predictions:
 
-    TD2.LongOrfs -t transcripts.fasta
+    TD2.LongOrfs -t transcripts.fasta [ options ]
     (optionally, identify peptides with homology to known proteins)
-    TD2.Predict -t transcripts.fasta [ homology options ]
+    TD2.Predict -t transcripts.fasta [ options ]
 
 ## Output files explained
 A working directory (e.g. transcripts.TD2_dir/) is created to run and store intermediate parts of the pipeline, and contains:
@@ -78,7 +78,7 @@ A working directory (e.g. transcripts.TD2_dir/) is created to run and store inte
     longest_orfs.pep   : all ORFs meeting the minimum length criteria, regardless of coding potential.
     longest_orfs.gff3  : positions of all ORFs as found in the target transcripts
     longest_orfs.cds   : the nucleotide coding sequence for all detected ORFs    
-    psauron_score.csv  : the PSAURON scores for each ORF across each of the 6 reading frames
+    psauron_score.csv  : the PSAURON scores for each ORF
 
 
 Then, the final outputs are reported in your current working directory:
@@ -96,7 +96,7 @@ To further maximize sensitivity for capturing ORFs that may have functional sign
 
 After running TD2.LongOrfs, you'll find a multi-fasta protein file called '${transcripts_file}.TD2_dir/longest_orfs.pep'. Search these candidate peptides for homology using approaches below.
 
->We suggest using MMseqs2 (https://github.com/soedinglab/MMseqs2) for increased speed and sensitivity. TD2 still accepts input from blastp and pfam searches.
+>We suggest using MMseqs2 (https://github.com/soedinglab/MMseqs2) for increased speed and sensitivity. TD2 also accepts input from blastp and pfam searches.
 
 An example command would be like so: 
 
@@ -140,7 +140,7 @@ Detailed notes for MMseqs2 usage can be found here: https://github.com/soedingla
 
 ### Integrating homology search results into coding region selection
 
-The outputs generated above can be leveraged by TD2to ensure that those peptides with blast hits or domain hits are retained in the set of reported likely coding regions. Run TD2.Predict like so:
+The outputs generated above can be leveraged by TD2 to ensure that those peptides with blast hits or domain hits are retained in the set of reported likely coding regions. Run TD2.Predict like so:
 
     TD2.Predict -t target_transcripts.fasta --retain_mmseqs_hits alnRes.m8
 
