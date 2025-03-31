@@ -46,8 +46,6 @@ The 'TD2' utility is run on a fasta file containing the target transcript sequen
 
 > If the transcripts are oriented according to the sense strand, then include the -S flag to examine only the top strand.  Full usage info is below.
 
-> Include --complete_orfs_only if you want to exclude partials, but note that the chosen start codon may not be correct given that in the case of a 5' partial, the ORF extends further upstream.  Also, 3' partials and full read-thru (no start and no stop) transcript sequences will be excluded.
-
 #### Step 2: (optional)
 
 Optionally, identify ORFs with homology to known proteins via MMSeqs2, blastp or HMMER3 searches.
