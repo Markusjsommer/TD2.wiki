@@ -44,7 +44,9 @@ The 'TD2' utility is run on a fasta file containing the target transcript sequen
 
 >By default, TD2.LongOrfs will identify ORFs that are at least 90 amino acids long. You can modify this via the '-m' parameter, but know that the rate of false positive ORF predictions increases drastically with shorter minimum length requirements.
 
-> If the transcripts are oriented according to the sense strand, then include the -S flag to examine only the top strand.  Full usage info is below.
+> If the transcripts are oriented according to the sense strand, then include the -S flag to examine only the top strand.
+
+> TD2.LongOrfs --help will give more information on all available options.
 
 #### Step 2: (optional)
 
