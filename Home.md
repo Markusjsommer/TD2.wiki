@@ -157,4 +157,8 @@ The final coding region predictions will now include both those regions that hav
 
 ## Referencing TD2
 
-    TODO
+Preprint here: https://www.biorxiv.org/content/10.1101/2025.04.13.648579v1
+
+
+    A. Mao, H. J. Ji, B. Haas, S. Salzberg, M. J. Sommer, TD2: finding protein coding regions in transcripts, bioRxiv (2025)p. 2025.04. 13.648579.
+  
