@@ -69,17 +69,35 @@ The final set of candidate coding regions can be found as files '*.TD2.*' where 
 
 ### Starting from a genome-based transcript structure GTF file (e.g. cufflinks or stringtie) 
 
-We recommend GffRead (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7222033/) to convert .gtf or .gff files to .fasta.
+The process here is identical to the above with the exception that we must first generate a fasta file corresponding to the transcript sequences, and in the end, we recompute a genome annotation file in GFF3 format that describes the predicted coding regions in the context of the genome.
 
-After installing GffRead, construct the transcript fasta file using the genome and the transcripts.gtf file like so:
 
-    gffread transcripts.gtf -g genome.fasta -w transcripts.fasta
+Construct the transcript fasta file using the genome and the transcripts.gtf file like so:
+
+    util/gtf_genome_to_cdna_fasta.pl transcripts.gtf test.genome.fasta > transcripts.fasta 
+
+
+Next, convert the transcript structure GTF file to an alignment-GFF3 formatted file (this is done only because our processes operate on gff3 rather than the starting gtf file - nothing of great consequence).  Convert gtf to alignment-gff3 like so, using cufflinks GTF output as an example:
+
+
+    util/gtf_to_alignment_gff3.pl transcripts.gtf > transcripts.gff3
+
 
 Now, run the process described above to generate your best candidate ORF predictions:
 
     TD2.LongOrfs -t transcripts.fasta [ options ]
     (optionally, identify peptides with homology to known proteins)
     TD2.Predict -t transcripts.fasta [ options ]
+
+
+And finally, generate a genome-based coding region annotation file:
+
+    util/cdna_alignment_orf_to_genome_orf.pl \
+         transcripts.fasta.TD2.gff3 \
+         transcripts.gff3 \
+         transcripts.fasta > transcripts.fasta.TD2.genome.gff3
+
+
 
 ## Output files explained
 A working directory (e.g. transcripts.TD2_dir/) is created to run and store intermediate parts of the pipeline, and contains:
