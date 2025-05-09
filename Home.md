@@ -185,6 +185,9 @@ If you have multiple MMSeqs2 search results, the alnRes.m8 files can simply be c
 
 The final coding region predictions will now include both those regions that have sequence characteristics consistent with coding regions in addition to those that have demonstrated homology to sequence or profile databases.
 
+## Hardware Requirements
+TD2 does not require a GPU to run, though it will speed up the Predict step if available. All analyses for the preprint were conducted on a MacBook M2 laptop.
+
 ## Referencing TD2
 
 Preprint here: https://www.biorxiv.org/content/10.1101/2025.04.13.648579v1
