@@ -92,8 +92,13 @@ Next, convert the transcript structure GTF file to an alignment-GFF3 formatted f
 Now, run the process described above to generate your best candidate ORF predictions:
 
     TD2.LongOrfs -t transcripts.fasta [ options ]
+    (you should probably use the "-S" option with TD2.LongOrfs, assuming your transcripts have a known splicing direction)
+    
     (optionally, identify peptides with homology to known proteins)
+
     TD2.Predict -t transcripts.fasta [ options ]
+    
+
 
 
 And finally, generate a genome-based coding region annotation file:
